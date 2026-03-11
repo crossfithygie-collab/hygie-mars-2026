@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrossFit Hygie – Offre Mars 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f2ede8;
+      --surface:  #ffffff;
+      --border:   #ddd8d2;
+      --rouge:    #b52d1e;
+      --rouge-vif:#d63b2a;
+      --text:     #1a1a1a;
+      --text-2:   #4a4a4a;
+      --text-3:   #767676;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .logo-dot { width: 8px; height: 8px; background: var(--rouge-vif); border-radius: 50%; flex-shrink: 0; }
+    .logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 48px 24px 40px;
+      background: var(--surface);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--rouge);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 13vw, 6.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 em { font-style: normal; color: var(--rouge); display: block; }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-2);
+      margin-top: 20px;
+      max-width: 460px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--text); }
+
+    /* ── OFFER CARD ── */
+    .offer-card {
+      margin: 32px 24px 0;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .offer-card-top {
+      background: var(--rouge);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .offer-card-top .label {
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .offer-card-top .expiry {
+      color: rgba(255,255,255,0.85);
+      font-weight: 400;
+      font-size: 0.68rem;
+    }
+
+    .offer-card-body { padding: 20px; }
+
+    .offer-items { display: flex; flex-direction: column; gap: 14px; }
+
+    .offer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .offer-item .check {
+      width: 24px; height: 24px;
+      background: #fde8e6;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      color: var(--rouge);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .offer-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .offer-item-desc {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .offer-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 18px 0;
+    }
+
+    .offer-summary {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+    .offer-summary strong { color: var(--text); }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      padding: 28px 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .btn-primary {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--rouge);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.07em;
+      padding: 17px 24px;
+      border-radius: 6px;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .btn-primary:hover { background: var(--rouge-vif); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .urgency {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 48px 24px;
+      background: var(--bg);
+    }
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rouge);
+      margin-bottom: 20px;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews { display: flex; flex-direction: column; gap: 14px; }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .review-stars { color: var(--rouge); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 8px; }
+    .review-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-2);
+      font-style: italic;
+    }
+    .review-author {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-3);
+      margin-top: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── WHY ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .why-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 14px;
+    }
+    .why-item .icon { font-size: 1.4rem; margin-bottom: 8px; display: block; }
+    .why-item strong { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .why-item p { font-size: 0.78rem; color: var(--text-2); line-height: 1.5; }
+
+    /* ── FINAL CTA ── */
+    .final {
+      padding: 48px 24px 56px;
+      background: var(--text);
+      text-align: center;
+    }
+    .final h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .final h2 span { color: #f08070; }
+    .final p {
+      font-size: 0.9rem;
+      color: #b0b0b0;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .final .btn-primary { max-width: 420px; margin: 0 auto; }
+    .fine-print {
+      margin-top: 20px;
+      font-size: 0.68rem;
+      color: #808080;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 620px) {
+      header, .hero, .offer-card, .cta-wrap, .section, .final {
+        max-width: 620px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo-dot"></span>
+  <span class="logo-text">CrossFit Hygie · Seclin</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="badge">Offre Mars 2026 · jusqu'au 31 mars</span>
+  <h1>
+    On t'offre
+    <em>90€ pour<br>te lancer.</em>
+  </h1>
+  <p class="hero-sub">
+    <strong>Frais d'inscription offerts + 50% sur ton 1er mois.</strong><br>
+    Commence par une séance d'essai gratuite — aucun engagement, juste venir voir.
+  </p>
+</section>
+
+<!-- OFFER CARD -->
+<div class="offer-card">
+  <div class="offer-card-top">
+    <span class="label">Ce que tu obtiens</span>
+    <span class="expiry">Valable jusqu'au 31 mars</span>
+  </div>
+  <div class="offer-card-body">
+    <div class="offer-items">
+
+      <div class="offer-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="offer-item-title">Séance d'essai offerte</div>
+          <div class="offer-item-desc">Sans engagement — viens tester avant de décider</div>
+        </div>
+      </div>
+
+      <div class="offer-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="offer-item-title">Frais d'inscription offerts <span style="color:var(--rouge)">— 50€ économisés</span></div>
+          <div class="offer-item-desc">Normalement 50€ à la souscription, offerts ce mois-ci</div>
+        </div>
+      </div>
+
+      <div class="offer-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="offer-item-title">50% de réduction sur ton 1er mois</div>
+          <div class="offer-item-desc">Applicable sur toutes nos formules : Access, New Goal ou Unlimited</div>
+        </div>
+      </div>
+
+    </div>
+    <hr class="offer-divider">
+    <p class="offer-summary">
+      Engagement minimum de 4 mois après l'essai.<br>
+      <strong>3 formules disponibles à partir de 37,50€ le 1er mois.</strong>
+    </p>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <a href="https://calendly.com/crossfit-hygie/seance-d-essai-offerte-clone" class="btn-primary">
+    → Je réserve ma séance d'essai gratuite
+  </a>
+  <p class="urgency">Gratuit · Sans engagement · 2 minutes pour réserver</p>
+</div>
+
+<!-- REVIEWS -->
+<section class="section">
+  <div class="section-label">Ce qu'en disent nos membres</div>
+  <div class="reviews">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Après cette séance d'essai gratuite on ne peut s'empêcher de faire au moins un avis pour l'ambiance, la solidarité et l'accueil de cette salle."</p>
+      <div class="review-author">Yanis H.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Coaching au top et une programmation qui s'adapte à tous les niveaux. Des résultats visibles en quelques semaines."</p>
+      <div class="review-author">Maxime Z.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"La meilleure salle de CF de Lille ! Ambiance familiale, les coachs sont à l'écoute, professionnels, généreux dans les conseils."</p>
+      <div class="review-author">Antoine B.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" style="padding-top:0;">
+  <div class="section-label">Pourquoi Hygie ?</div>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="icon">🏋️</span>
+      <strong>Tous niveaux</strong>
+      <p>Débutant ou confirmé, chaque séance est adaptée à toi.</p>
+    </div>
+    <div class="why-item">
+      <span class="icon">👥</span>
+      <strong>14 max par cours</strong>
+      <p>Un vrai suivi coach, pas une salle anonyme.</p>
+    </div>
+    <div class="why-item">
+      <span class="icon">📍</span>
+      <strong>Seclin (59)</strong>
+      <p>À 15 min de Lille, grand parking gratuit.</p>
+    </div>
+    <div class="why-item">
+      <span class="icon">🔥</span>
+      <strong>+40 cours/sem</strong>
+      <p>WOD, Weightlifting, Hybride, Gym, Free Access.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <h2>Prêt à te lancer ?<br><span>C'est gratuit pour commencer.</span></h2>
+  <p>Ta première séance est offerte.<br>Tu viens, tu essaies, tu décides.</p>
+  <a href="https://calendly.com/crossfit-hygie/seance-d-essai-offerte-clone" class="btn-primary">
+    → Je réserve ma séance d'essai gratuite
+  </a>
+  <p class="fine-print">
+    Offre valable du 1er au 31 mars 2026 · Engagement minimum de 4 mois<br>
+    257 Rue de l'Industrie, 59113 Seclin · 07 56 82 51 54
+  </p>
+</section>
+
+</body>
+</html>
